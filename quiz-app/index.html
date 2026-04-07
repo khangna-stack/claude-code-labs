@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Start Screen ===== -->
+  <div id="screen-start" class="screen active">
+    <div class="card">
+      <div class="logo">
+        <h1>Quiz Arena</h1>
+        <p>Claude Code · AI · Web Dev · General Knowledge</p>
+      </div>
+
+      <div class="difficulty-label">Choose difficulty</div>
+      <div class="difficulty-grid">
+        <button class="diff-btn" data-diff="easy">
+          <span class="diff-name">Easy</span>
+          <span class="diff-time">20 sec / question</span>
+        </button>
+        <button class="diff-btn" data-diff="medium">
+          <span class="diff-name">Medium</span>
+          <span class="diff-time">15 sec / question</span>
+        </button>
+        <button class="diff-btn" data-diff="hard">
+          <span class="diff-name">Hard</span>
+          <span class="diff-time">10 sec / question</span>
+        </button>
+      </div>
+
+      <div class="name-row">
+        <input
+          id="name-input"
+          class="name-input"
+          type="text"
+          placeholder="Enter your name (optional)"
+          maxlength="24"
+          autocomplete="off"
+        />
+      </div>
+
+      <button id="start-btn" class="btn btn-primary">Start Quiz →</button>
+    </div>
+  </div>
+
+  <!-- ===== Quiz Screen ===== -->
+  <div id="screen-quiz" class="screen">
+    <div class="card">
+
+      <!-- Header row -->
+      <div class="quiz-header">
+        <div class="quiz-meta">
+          <div class="stat-pill">
+            ⭐ <span id="stat-score">0</span>
+          </div>
+          <div class="stat-pill">
+            🔥 <span id="stat-streak">0</span>
+          </div>
+        </div>
+
+        <!-- Circular timer -->
+        <div class="timer-ring-wrapper">
+          <svg class="timer-ring" viewBox="0 0 52 52">
+            <circle class="timer-track" cx="26" cy="26" r="22" />
+            <circle id="timer-arc" class="timer-arc" cx="26" cy="26" r="22" />
+          </svg>
+          <div id="timer-label" class="timer-label">15</div>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="progress-bar-track">
+        <div id="progress-fill" class="progress-bar-fill" style="width:0%"></div>
+      </div>
+
+      <!-- Streak banner -->
+      <div id="streak-banner" class="streak-banner"></div>
+
+      <!-- Question -->
+      <div id="question-number" class="question-number"></div>
+      <div id="question-text" class="question-text"></div>
+
+      <!-- Answers -->
+      <div id="answers-grid" class="answers-grid"></div>
+
+    </div>
+  </div>
+
+  <!-- ===== Results Screen ===== -->
+  <div id="screen-results" class="screen">
+    <div class="card">
+      <h2 id="results-title" class="results-title"></h2>
+      <p id="results-subtitle" class="results-subtitle"></p>
+
+      <div class="results-grid">
+        <div class="result-stat">
+          <div id="result-score" class="value">0</div>
+          <div class="label">Score</div>
+        </div>
+        <div class="result-stat">
+          <div id="result-accuracy" class="value">0%</div>
+          <div class="label">Accuracy</div>
+        </div>
+        <div class="result-stat">
+          <div id="result-time" class="value">0s</div>
+          <div class="label">Time</div>
+        </div>
+      </div>
+
+      <!-- Leaderboard -->
+      <div class="leaderboard-title">🏆 Top Scores</div>
+      <ul id="leaderboard-list" class="leaderboard-list"></ul>
+
+      <div class="results-actions">
+        <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+        <button id="clear-lb-btn" class="btn btn-ghost">Clear Scores</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

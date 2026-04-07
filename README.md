@@ -1,91 +1,88 @@
-# Game Leaderboard API
+# Claude Code Labs
 
-A game leaderboard system with rankings, achievements, seasons, and a live dashboard. Used as the sample project for **Agentic Coding with Claude Code** training.
+Sample projects used in the **Agentic Coding with Claude Code** workshop.
 
-## Setup
+---
+
+## Projects
+
+### 1. Game Leaderboard API
+An Express REST API with rankings, achievements, seasons, and a live dashboard — used as the base project for labs 1–4.
+
+### 2. Quiz Arena (`quiz-app/`)
+A single-page quiz web app built entirely by Claude Code as a homework assignment. Open `quiz-app/index.html` in any browser — no server or build step needed.
+
+**Features:** 10 randomized questions · 15 s countdown timer · streak bonus (2× / 3×) · top-10 leaderboard (localStorage) · difficulty levels · progress bar · confetti animations
+
+---
+
+## Game Leaderboard API — Setup
 
 ```bash
 npm install
+npm start          # http://localhost:3000
+npm run dev        # auto-reload
+node src/utils/seed.js   # seed 16 players + ~50 matches
 ```
 
-## Usage
+### API Endpoints
+
+```
+GET    /api/health
+GET    /api/players
+POST   /api/players          { username, displayName }
+GET    /api/players/:id
+GET    /api/players/:id/matches
+
+POST   /api/matches          { player1Id, player2Id, result }
+GET    /api/matches
+
+GET    /api/leaderboard
+GET    /api/leaderboard/rank/:rank
+
+GET    /api/seasons
+POST   /api/seasons          { name }
+POST   /api/seasons/:id/end
+```
+
+### Development
 
 ```bash
-# Start the server
-npm start
-
-# Start with auto-reload (development)
-npm run dev
-
-# Seed sample data (16 players, ~50 matches)
-node src/utils/seed.js
-
-# Open dashboard
-open http://localhost:3000
-```
-
-## API Endpoints
-
-```
-GET    /api/health                  Health check
-GET    /api/players                 List all players
-GET    /api/players/:id             Get player details + achievements
-POST   /api/players                 Create player { username, displayName }
-GET    /api/players/:id/matches     Get player match history
-
-POST   /api/matches                 Record match { player1Id, player2Id, result }
-GET    /api/matches                 Recent matches
-
-GET    /api/leaderboard             Top 100 players
-GET    /api/leaderboard/rank/:rank  Filter by rank (bronze, silver, gold...)
-
-GET    /api/seasons                 List all seasons
-POST   /api/seasons                 Create season { name }
-POST   /api/seasons/:id/end         End a season
-```
-
-## Development
-
-```bash
-npm test          # Run tests
+npm test          # run tests
 npm run lint      # ESLint
 npm run format    # Prettier
 ```
 
-## Architecture
+### Architecture
 
 ```
 src/
-├── server.js              # Express app entry
-├── routes/                # API route handlers
-│   ├── players.js
-│   ├── matches.js
-│   ├── leaderboard.js
-│   └── seasons.js
-├── models/                # Data models
-│   ├── player.js
-│   ├── match.js
-│   └── season.js
-├── services/              # Business logic
-│   ├── store.js           # JSON file storage
-│   ├── scoring.js         # Points, ranks, leaderboard
-│   ├── achievements.js    # Achievement checking
-│   └── matchmaking.js     # Match recording + stat updates
-├── middleware/             # Express middleware
-│   ├── validate.js        # Input validation
-│   └── errorHandler.js    # Error handling
-└── utils/
-    ├── format.js          # Display formatting
-    └── seed.js            # Database seeder
+├── server.js
+├── routes/          players · matches · leaderboard · seasons
+├── models/          Player · Match · Season
+├── services/        store · scoring · achievements · matchmaking
+├── middleware/       validate · errorHandler
+└── utils/           format · seed
 ```
 
-## Known Issues
+### Intentional bugs (used in training exercises)
 
-This project has intentional bugs and TODOs for training exercises:
+| File | Bug |
+|---|---|
+| `player.js` | `winRate` returns `NaN` when no games played |
+| `store.js` | `findByField` uses `==` instead of `===` |
+| `scoring.js` | `applyPoints` allows negative total |
+| `errorHandler.js` | leaks stack trace to client |
+| `season.js` | `isActive()` doesn't check end date |
 
-- `player.js` — `winRate` returns NaN when no games played
-- `store.js` — `findByField` uses `==` instead of `===`
-- `scoring.js` — `applyPoints` allows negative total points
-- `errorHandler.js` — leaks stack trace to client
-- `season.js` — `isActive()` doesn't check end date
-- Missing: rate limiting, authentication, rank demotion protection
+---
+
+## Labs
+
+| Lab | Topic |
+|---|---|
+| `labs/lab-1-claude-md.md` | Writing effective CLAUDE.md files |
+| `labs/lab-2-context.md` | Context management & subagents |
+| `labs/lab-3-hooks.md` | Hooks & automated workflows |
+| `labs/lab-4-mcp.md` | MCP servers |
+| `labs/homework-quiz-arena.md` | Take-home: build Quiz Arena |

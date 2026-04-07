@@ -58,9 +58,8 @@ function getLeaderboard(players, limit = 100) {
     }))
 }
 
-// BUG: doesn't handle negative points (player points should never go below 0)
 function applyPoints(player, points) {
-  player.points += points
+  player.points = Math.max(0, player.points + points)
   player.rank = calculateRank(player.points)
   player.lastActiveAt = new Date().toISOString()
   return player

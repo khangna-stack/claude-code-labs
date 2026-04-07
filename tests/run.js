@@ -114,6 +114,13 @@ test('calculateRank returns correct rank', () => {
   assert(calculateRank(2000) === 'Master', 'Should be Master')
 })
 
+test('applyPoints never drops below zero', () => {
+  const p = new Player('test')
+  p.points = 10
+  applyPoints(p, -50)
+  assert(p.points === 0, `Expected 0, got ${p.points}`)
+})
+
 test('getLeaderboard sorts by points descending', () => {
   const players = [
     {
